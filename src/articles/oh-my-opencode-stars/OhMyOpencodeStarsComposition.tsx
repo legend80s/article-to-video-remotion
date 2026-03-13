@@ -196,9 +196,24 @@ const StarGrowthChart = () => {
         {/* Starry Sky Background */}
         {[...Array(80)].map((_, i) => {
           const seed = `${i}-star`
-          const x = random(seed + "-x") * WIDTH
-          const y = random(seed + "-y") * HEIGHT
-          const r = random(seed + "-r") * 2 + 0.5
+
+          let x: number, y: number, r: number
+          if (i === 0) {
+            // 左上角特大星
+            x = random(seed + "-x") * WIDTH * 0.15
+            y = random(seed + "-y") * HEIGHT * 0.2
+            r = random(seed + "-r") * 8 + 8
+          } else if (i <= 3) {
+            // 3个较大星，分布在画面上部
+            x = random(seed + "-x") * WIDTH
+            y = random(seed + "-y") * HEIGHT * 0.4
+            r = random(seed + "-r") * 4 + 4
+          } else {
+            // 小星星遍布全屏
+            x = random(seed + "-x") * WIDTH
+            y = random(seed + "-y") * HEIGHT
+            r = random(seed + "-r") * 1.5 + 0.5
+          }
 
           // 使用更大的振幅范围让闪烁更明显
           const baseOpacity = random(seed + "-baseOpacity") * 0.2 + 0.4
