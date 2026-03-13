@@ -18,6 +18,9 @@ oxfmt
 
 <https://emafuma.mywire.org:8090/allStars?repo=microsoft/typescript-go>
 
+<https://emafuma.mywire.org:8090/allStars?repo=code-yeongyu/oh-my-openagent>
+<https://emafuma.mywire.org:8090/allStars?repo=code-yeongyu/oh-my-openagent>
+
 vitest
 
 - react
