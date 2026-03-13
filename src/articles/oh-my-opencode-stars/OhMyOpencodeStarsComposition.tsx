@@ -158,28 +158,24 @@ const StarGrowthChart = () => {
         position: "relative",
         overflow: "hidden",
 
+        // {/* Starry Sky Background */}
         background:
+          // "url('https://images.pexels.com/photos/340901/pexels-photo-340901.jpeg')",
+          // "url('https://images.pexels.com/photos/2341830/pexels-photo-2341830.jpeg')", // city starry sky
+        // "url('https://images.pexels.com/photos/355465/pexels-photo-355465.jpeg')", // mountain starry sky
+        // "url('https://images.pexels.com/photos/3214110/pexels-photo-3214110.jpeg')", // pure starry sky
+        // "url('https://images.pexels.com/photos/1025469/pexels-photo-1025469.jpeg')", // Twilight horizon, starlit sky.
           "url('https://images.pexels.com/photos/110854/pexels-photo-110854.jpeg')",
+
         backgroundSize: "100% 100%",
       }}
     >
-      {/* Starry Sky Background */}
-      {/* <Img
-        src="https://images.pexels.com/photos/36487/above-adventure-aerial-air.jpg"
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          opacity: 0.8,
-        }}
-      /> */}
-
       {/* Frosted glass overlay */}
       <div
         style={{
+          backdropFilter: "blur(40px)",
           position: "absolute",
           inset: 0,
-          backdropFilter: "blur(40px)",
           // WebkitBackdropFilter: "blur(30px)",
           // background: "rgba(0, 0, 0, 0.3)",
           // background: "black",
