@@ -154,25 +154,55 @@ const StarGrowthChart = () => {
       style={{
         width: WIDTH,
         height: HEIGHT,
-        background: `linear-gradient(to bottom, #020111 60%, #20202c 100%)`,
+        // background: `linear-gradient(to bottom, #020111 60%, #20202c 100%)`,
         position: "relative",
         overflow: "hidden",
+
+        background:
+          "url('https://images.pexels.com/photos/36487/above-adventure-aerial-air.jpg')",
       }}
     >
-      <div
+      {/* Starry Sky Background */}
+      {/* <Img
+        src="https://images.pexels.com/photos/36487/above-adventure-aerial-air.jpg"
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          opacity: 0.8,
+        }}
+      /> */}
+
+      {/* Dark overlay for readability */}
+      {/* <div
         style={{
           position: "absolute",
           inset: 0,
-          backdropFilter: "blur(1px)",
-          WebkitBackdropFilter: "blur(1px)",
-          background: "rgba(0, 0, 0, 0.2)",
+          background: "rgba(0, 0, 0, 0.5)",
         }}
-      />
+      /> */}
+
+      {/* Frosted glass overlay */}
+      {/* <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backdropFilter: "blur(20px)",
+          // WebkitBackdropFilter: "blur(30px)",
+          // background: "rgba(0, 0, 0, 0.3)",
+          // background: "black",
+        }}
+      /> */}
 
       <svg
         width="100%"
         height="100%"
-        style={{ position: "absolute", inset: 0 }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          // background:
+          //   "url('https://images.pexels.com/photos/36487/above-adventure-aerial-air.jpg')",
+        }}
       >
         <defs>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -182,19 +212,14 @@ const StarGrowthChart = () => {
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
-          <linearGradient id="glassGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="rgba(255,255,255,0.15)" />
-            <stop offset="50%" stopColor="rgba(255,255,255,0.05)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
-          </linearGradient>
           <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#f472b6" stopOpacity={0.4} />
             <stop offset="100%" stopColor="#f472b6" stopOpacity={0.05} />
           </linearGradient>
         </defs>
 
-        {/* Starry Sky Background */}
-        {[...Array(80)].map((_, i) => {
+        {/* Static stars on top of background */}
+        {/* {[...Array(80)].map((_, i) => {
           const seed = `${i}-star`
 
           let x: number, y: number, r: number
@@ -215,24 +240,19 @@ const StarGrowthChart = () => {
             r = random(seed + "-r") * 1.5 + 0.5
           }
 
-          // 使用更大的振幅范围让闪烁更明显
-          const baseOpacity = random(seed + "-baseOpacity") * 0.2 + 0.4
+          const baseOpacity = random(seed + "-baseOpacity") * 0.2 + 0.3
           const phase = random(seed + "-phase") * Math.PI * 2
           const speed = 0.05 + random(seed + "-speed") * 0.03
           const breathe = Math.sin(frame * speed + phase)
-
-          // 扩大透明度变化范围，让闪烁更明显
           const opacity = interpolate(
             breathe,
             [-1, 1],
             [
-              Math.max(0.1, baseOpacity - 0.2),
-              Math.min(1.0, baseOpacity + 0.3),
+              Math.max(0.1, baseOpacity - 0.15),
+              Math.min(0.8, baseOpacity + 0.2),
             ],
           )
-
-          // 添加颜色变化：暖白到冷白
-          const colorShift = interpolate(breathe, [-1, 1], [0.95, 1.0])
+          const colorShift = interpolate(breathe, [-1, 1], [0.9, 1.0])
 
           return (
             <circle
@@ -240,12 +260,12 @@ const StarGrowthChart = () => {
               cx={x}
               cy={y}
               r={r}
-              fill={`rgb(${Math.floor(255 * colorShift)}, ${Math.floor(250 * colorShift)}, 255)`}
+              fill={`rgb(${Math.floor(255 * colorShift)}, ${Math.floor(255 * colorShift)}, 255)`}
               fillOpacity={opacity}
               filter="url(#glow)"
             />
           )
-        })}
+        })} */}
       </svg>
 
       <div
