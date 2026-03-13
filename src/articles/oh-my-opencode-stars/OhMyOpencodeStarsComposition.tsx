@@ -159,7 +159,8 @@ const StarGrowthChart = () => {
         overflow: "hidden",
 
         background:
-          "url('https://images.pexels.com/photos/36487/above-adventure-aerial-air.jpg')",
+          "url('https://images.pexels.com/photos/110854/pexels-photo-110854.jpeg')",
+        backgroundSize: "100% 100%",
       }}
     >
       {/* Starry Sky Background */}
@@ -173,26 +174,17 @@ const StarGrowthChart = () => {
         }}
       /> */}
 
-      {/* Dark overlay for readability */}
-      {/* <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "rgba(0, 0, 0, 0.5)",
-        }}
-      /> */}
-
       {/* Frosted glass overlay */}
-      {/* <div
+      <div
         style={{
           position: "absolute",
           inset: 0,
-          backdropFilter: "blur(20px)",
+          backdropFilter: "blur(40px)",
           // WebkitBackdropFilter: "blur(30px)",
           // background: "rgba(0, 0, 0, 0.3)",
           // background: "black",
         }}
-      /> */}
+      />
 
       <svg
         width="100%"
@@ -537,13 +529,14 @@ const StarGrowthChart = () => {
               <text
                 x={x}
                 y={y}
-                fill="#2e7d32"
+                fill="#ff5501"
                 className="text-3xl"
                 fontWeight="bold"
                 textAnchor="middle"
                 fontFamily="'JetBrains Mono', monospace"
               >
-                单日最高斩获 {highestPeak.dailyGrowth} star
+                {highestPeak.month}月{highestPeak.day}日单日最高斩获{" "}
+                {highestPeak.dailyGrowth} star
               </text>
             </g>
           )
@@ -578,7 +571,8 @@ const StarGrowthChart = () => {
                 textAnchor="middle"
                 fontFamily="'JetBrains Mono', monospace"
               >
-                首次高峰 {firstPeakOver800.dailyGrowth} star
+                {firstPeakOver800.month}月{firstPeakOver800.day}日首次高峰{" "}
+                {firstPeakOver800.dailyGrowth} star
               </text>
             </g>
           )
@@ -752,12 +746,12 @@ const StarGrowthChart = () => {
       <div
         style={{
           position: "absolute",
-          bottom: 40,
-          right: 100,
+          bottom: 76,
+          right: 70,
           minWidth: "20rem",
           background:
             "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%)",
-          backdropFilter: "blur(20px)",
+          backdropFilter: "blur(1px)",
           WebkitBackdropFilter: "blur(20px)",
           padding: "20px 30px",
           borderRadius: 16,
