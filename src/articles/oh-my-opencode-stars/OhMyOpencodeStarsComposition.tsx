@@ -5,6 +5,7 @@ import {
   Composition,
   Img,
   interpolate,
+  random,
   Sequence,
   spring,
   useCurrentFrame,
@@ -153,14 +154,85 @@ const StarGrowthChart = () => {
       style={{
         width: WIDTH,
         height: HEIGHT,
-        background:
-          "linear-gradient(135deg, #f8f5e6 0%, #f0e6d2 50%, #e8d9b6 100%)",
-        boxShadow: "0 0 20px rgba(0,0,0,0.1)",
-        fontFamily: "'Comic Neue', 'Architects Daughter', cursive",
-        WebkitFontSmoothing: "antialiased",
+        background: `linear-gradient(to bottom, #020111 60%, #20202c 100%)`,
         position: "relative",
+        overflow: "hidden",
       }}
     >
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backdropFilter: "blur(1px)",
+          WebkitBackdropFilter: "blur(1px)",
+          background: "rgba(0, 0, 0, 0.2)",
+        }}
+      />
+
+      <svg
+        width="100%"
+        height="100%"
+        style={{ position: "absolute", inset: 0 }}
+      >
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="glassGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.15)" />
+            <stop offset="50%" stopColor="rgba(255,255,255,0.05)" />
+            <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
+          </linearGradient>
+          <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f472b6" stopOpacity={0.4} />
+            <stop offset="100%" stopColor="#f472b6" stopOpacity={0.05} />
+          </linearGradient>
+        </defs>
+
+        {/* Starry Sky Background */}
+        {[...Array(80)].map((_, i) => {
+          const seed = `${i}-star`
+          const x = random(seed + "-x") * WIDTH
+          const y = random(seed + "-y") * HEIGHT
+          const r = random(seed + "-r") * 2 + 0.5
+
+          // 使用更大的振幅范围让闪烁更明显
+          const baseOpacity = random(seed + "-baseOpacity") * 0.2 + 0.4
+          const phase = random(seed + "-phase") * Math.PI * 2
+          const speed = 0.05 + random(seed + "-speed") * 0.03
+          const breathe = Math.sin(frame * speed + phase)
+
+          // 扩大透明度变化范围，让闪烁更明显
+          const opacity = interpolate(
+            breathe,
+            [-1, 1],
+            [
+              Math.max(0.1, baseOpacity - 0.2),
+              Math.min(1.0, baseOpacity + 0.3),
+            ],
+          )
+
+          // 添加颜色变化：暖白到冷白
+          const colorShift = interpolate(breathe, [-1, 1], [0.95, 1.0])
+
+          return (
+            <circle
+              key={i}
+              cx={x}
+              cy={y}
+              r={r}
+              fill={`rgb(${Math.floor(255 * colorShift)}, ${Math.floor(250 * colorShift)}, 255)`}
+              fillOpacity={opacity}
+              filter="url(#glow)"
+            />
+          )
+        })}
+      </svg>
+
       <div
         style={{
           position: "absolute",
@@ -168,31 +240,34 @@ const StarGrowthChart = () => {
           left: 0,
           right: 0,
           textAlign: "center",
-          color: "#333",
+          zIndex: 10,
         }}
       >
         <h1
           className="text-6xl font-bold flex justify-center items-center"
           style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            color: "#333",
+            fontFamily: "'Space Grotesk', 'JetBrains Mono', monospace",
+            color: "#fff",
             margin: 0,
-            letterSpacing: "0.05em",
+            letterSpacing: "0.02em",
+            textShadow:
+              "0 0 40px rgba(168, 85, 247, 0.5), 0 0 80px rgba(99, 102, 241, 0.3)",
           }}
         >
           Oh My OpenCode
         </h1>
         <p
-          className="text-2xl text-gray-700"
+          className="text-2xl"
           style={{
-            fontWeight: "bold",
+            fontWeight: 500,
             margin: "10px 0 0 0",
-            fontFamily: "'Comic Neue', cursive",
-            textShadow: "1px 1px 2px rgba(0,0,0,0.1)",
-            letterSpacing: "0.05em",
+            fontFamily: "'Space Grotesk', sans-serif",
+            textShadow: "0 0 20px rgba(255,255,255,0.2)",
+            letterSpacing: "0.08em",
+            color: "rgba(255,255,255,0.85)",
           }}
         >
-          GitHub Star ⭐ Growth ({toDateStr(ohMyOpencodeStarsDaily[0].date)} 📈{" "}
+          GitHub Star ⭐ Growth ({toDateStr(ohMyOpencodeStarsDaily[0].date)} →{" "}
           {toDateStr(ohMyOpencodeStarsDaily.at(-1)?.date || "")})
         </p>
       </div>
@@ -204,27 +279,9 @@ const StarGrowthChart = () => {
       >
         <defs>
           <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ff6b6b" stopOpacity={0.2} />
-            <stop offset="100%" stopColor="#ff6b6b" stopOpacity={0.05} />
+            <stop offset="0%" stopColor="#f472b6" stopOpacity={0.3} />
+            <stop offset="100%" stopColor="#f472b6" stopOpacity={0.02} />
           </linearGradient>
-          <filter id="sketchFilter">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.01"
-              numOctaves="3"
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale="1"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-          <filter id="softBlur">
-            <feGaussianBlur stdDeviation="1.5" />
-          </filter>
         </defs>
 
         {[0, 0.25, 0.5, 0.75, 1].map((ratio, i) => {
@@ -238,7 +295,7 @@ const StarGrowthChart = () => {
                 y1={y + randomY}
                 x2={WIDTH - CHART_MARGIN.right}
                 y2={y + (Math.random() - 0.5) * 2}
-                stroke="#444"
+                stroke="rgba(255,255,255,0.25)"
                 strokeWidth={1.2}
                 strokeLinecap="round"
                 style={{
@@ -248,11 +305,11 @@ const StarGrowthChart = () => {
               <text
                 x={CHART_MARGIN.left - 20 + (Math.random() - 0.5) * 2}
                 y={y + 5 + (Math.random() - 0.5) * 2}
-                fill="#333"
+                fill="rgba(255,255,255,0.7)"
                 className="text-[32px]"
                 fontWeight="bold"
                 textAnchor="end"
-                fontFamily="'Comic Neue', cursive"
+                fontFamily="'Space Grotesk', sans-serif"
               >
                 {formatNumber(value)}
               </text>
@@ -283,7 +340,7 @@ const StarGrowthChart = () => {
                     10 +
                     (Math.random() - 0.5) * 2
                   }
-                  stroke="#666"
+                  stroke="rgba(255,255,255,0.3)"
                   strokeWidth={1.2}
                   strokeLinecap="round"
                 />
@@ -295,11 +352,11 @@ const StarGrowthChart = () => {
                     55 +
                     (Math.random() - 0.5) * 2
                   }
-                  fill="#333"
+                  fill="rgba(255,255,255,0.8)"
                   className="11 text-[32px]"
                   fontWeight="bold"
                   textAnchor="middle"
-                  fontFamily="'Comic Neue', cursive"
+                  fontFamily="'Space Grotesk', sans-serif"
                 >
                   {year}
                 </text>
@@ -317,7 +374,7 @@ const StarGrowthChart = () => {
                 y2={
                   HEIGHT - CHART_MARGIN.bottom + 10 + (Math.random() - 0.5) * 2
                 }
-                stroke="#666"
+                stroke="rgba(255,255,255,0.3)"
                 strokeWidth={1.2}
                 strokeLinecap="round"
               />
@@ -326,11 +383,11 @@ const StarGrowthChart = () => {
                 y={
                   HEIGHT - CHART_MARGIN.bottom + 55 + (Math.random() - 0.5) * 2
                 }
-                fill="#333"
+                fill="rgba(255,255,255,0.8)"
                 className="text-[32px]"
                 fontWeight="bold"
                 textAnchor="middle"
-                fontFamily="'Comic Neue', cursive"
+                fontFamily="'Space Grotesk', sans-serif"
               >
                 {year}
               </text>
@@ -356,16 +413,16 @@ const StarGrowthChart = () => {
                   x1={x}
                   y1={HEIGHT - CHART_MARGIN.bottom}
                   y2={HEIGHT - CHART_MARGIN.bottom + 4}
-                  stroke="#aaa"
+                  stroke="rgba(255,255,255,0.4)"
                   strokeWidth={1}
                 />
                 <text
                   x={x}
                   y={HEIGHT - CHART_MARGIN.bottom + 28}
-                  fill="#666"
+                  fill="rgba(255,255,255,0.6)"
                   fontSize={22}
                   textAnchor="middle"
-                  fontFamily="'Comic Neue', cursive"
+                  fontFamily="'Space Grotesk', sans-serif"
                 >
                   {label}
                 </text>
@@ -641,11 +698,13 @@ const StarGrowthChart = () => {
               <text
                 x={x - 150}
                 y={y - 15 - (i === milestones.length - 1 ? 15 : 0)}
-                className="text-3xl font-bold fill-[#ffx6b6b]"
-                fontFamily="'Comic Neue', cursive"
+                className="text-3xl font-bold"
+                fill="#f472b6"
+                fontFamily="'Space Grotesk', sans-serif"
                 style={{
                   opacity: labelProgress,
                   transform: `translateX(${labelProgress * 10}px)`,
+                  textShadow: "0 0 20px rgba(244, 114, 182, 0.5)",
                 }}
               >
                 {milestone.year}-{milestone.month} {milestone.event}
@@ -661,11 +720,16 @@ const StarGrowthChart = () => {
           bottom: 40,
           right: 100,
           minWidth: "20rem",
-          background: "rgba(0,0,0,0.6)",
+          background:
+            "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
           padding: "20px 30px",
-          borderRadius: 12,
-          border: "1px solid #ff6b6b",
+          borderRadius: 16,
+          border: "1px solid rgba(255,255,255,0.2)",
           color: "white",
+          boxShadow:
+            "0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
         }}
       >
         <div
@@ -696,9 +760,7 @@ const StarGrowthChart = () => {
           className="text-[32px]"
           style={{
             fontFamily: "'JetBrains Mono', monospace",
-
             letterSpacing: "0.15em",
-
             color: "#eee",
             fontWeight: "bold",
           }}
@@ -725,7 +787,7 @@ const StarGrowthChart = () => {
           />
           <span
             className="text-2xl"
-            style={{ fontWeight: "bold", color: "#333" }}
+            style={{ fontWeight: "bold", color: "rgba(255,255,255,0.9)" }}
           >
             日增量
           </span>
@@ -743,7 +805,7 @@ const StarGrowthChart = () => {
           </div>
           <span
             className="text-2xl"
-            style={{ fontWeight: "bold", color: "#333" }}
+            style={{ fontWeight: "bold", color: "rgba(255,255,255,0.9)" }}
           >
             重要里程碑
           </span>
