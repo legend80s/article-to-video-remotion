@@ -21,6 +21,8 @@ oxfmt
 <https://emafuma.mywire.org:8090/allStars?repo=code-yeongyu/oh-my-openagent>
 <https://emafuma.mywire.org:8090/allStars?repo=code-yeongyu/oh-my-openagent>
 
+安装oh my opencode 和 x安装的区别
+
 vitest
 
 - react

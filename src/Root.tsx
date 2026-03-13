@@ -3,8 +3,8 @@ import "./index.css"
 import { Composition } from "remotion"
 import { RocketComposition } from "./articles/compostions/Rocket/RocketComposition"
 import { TanStackStartComposition } from "./articles/ingenious-innovations-of-tanstack-start"
+import { OhMyOpencodeStarsComposition } from "./articles/oh-my-opencode-stars/OhMyOpencodeStarsComposition"
 import { StarsComposition as OpenClawStarsComposition } from "./articles/openclaw-stars/StarsComposition"
-
 import { StarsComposition as OpenClawStarsDouyinVideo } from "./articles/openclaw-stars-douyin-video/StarsComposition"
 import { OpencodeStarsComposition } from "./articles/opencode-stars/OpencodeStarsComposition"
 import { OpencodeStarsCosmicComposition } from "./articles/opencode-stars-cosmic/OpencodeStarsCosmicComposition"
@@ -73,6 +73,7 @@ export const RemotionRoot: React.FC = () => {
       <OpencodeStarsComposition />
       <OpencodeStarsCosmicComposition />
       <TsgoStarsComposition />
+      <OhMyOpencodeStarsComposition />
       <RocketComposition />
     </>
   )
