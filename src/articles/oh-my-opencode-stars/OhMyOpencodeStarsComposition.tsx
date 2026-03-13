@@ -11,7 +11,12 @@ import {
   useVideoConfig,
 } from "remotion"
 import { Rocket } from "../compostions/Rocket/Rocket"
-import { ohMyOpencodeMilestones, ohMyOpencodeStarsDaily } from "./data/starData"
+import {
+  firstPeakOver800,
+  highestPeak,
+  ohMyOpencodeMilestones,
+  ohMyOpencodeStarsDaily,
+} from "./data/starData"
 
 const WIDTH = 1920
 const HEIGHT = 1080
@@ -61,18 +66,6 @@ const StarGrowthChart = () => {
   const xScale = CHART_WIDTH / (dataLength - 1)
   const yScale = CHART_HEIGHT / maxStars
   const yScaleIncrement = CHART_HEIGHT / maxDailyGrowth
-
-  const highestPeak = [...ohMyOpencodeStarsDaily].sort(
-    (a, b) => b.dailyGrowth - a.dailyGrowth,
-  )[0]
-
-  const firstPeakOver800 = [...ohMyOpencodeStarsDaily]
-    .filter((d) => d.dailyGrowth > 800)
-    .sort((a, b) => {
-      const dateA = new Date(a.year, a.month - 1, a.day).getTime()
-      const dateB = new Date(b.year, b.month - 1, b.day).getTime()
-      return dateA - dateB
-    })[0]
 
   const getRandomOffset = (index: number, range: number = 3) => {
     const randomX = ((Math.sin(index * 12.9898) + 1) / 2 - 0.5) * range
@@ -187,16 +180,7 @@ const StarGrowthChart = () => {
             letterSpacing: "0.05em",
           }}
         >
-          Oh My OpenCode{" "}
-          <Img
-            src="https://avatars.githubusercontent.com/code-yeongyu?s=460"
-            style={{
-              width: "0.9em",
-              height: "0.9em",
-              filter: "drop-shadow(0px 1px 0px rgba(0,0,0,0.4))",
-            }}
-            alt="Oh My OpenCode Logo"
-          />
+          Oh My OpenCode
         </h1>
         <p
           className="text-2xl text-gray-700"
@@ -598,7 +582,7 @@ const StarGrowthChart = () => {
                   height={baseFontSize}
                 >
                   <Img
-                    src="https://avatars.githubusercontent.com/code-yeongyu?s=460"
+                    src="https://ohmyopenagent.com/icon.svg"
                     style={{
                       width: "100%",
                       height: "100%",

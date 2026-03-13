@@ -11,7 +11,7 @@ import {
   useVideoConfig,
 } from "remotion"
 import { Rocket } from "../compostions/Rocket/Rocket"
-import { tsgoMilestones, tsgoStarsDaily } from "./data/starData"
+import { highestPeak, starsDaily, tsgoMilestones } from "./data/starData"
 
 const WIDTH = 1920
 const HEIGHT = 1080
@@ -41,9 +41,9 @@ const StarGrowthChart = () => {
   const frame = useCurrentFrame()
   const { fps, durationInFrames } = useVideoConfig()
 
-  const maxStars = Math.max(...tsgoStarsDaily.map((d) => d.stars))
-  const maxDailyGrowth = Math.max(...tsgoStarsDaily.map((d) => d.dailyGrowth))
-  const dataLength = tsgoStarsDaily.length
+  const maxStars = Math.max(...starsDaily.map((d) => d.stars))
+  const maxDailyGrowth = Math.max(...starsDaily.map((d) => d.dailyGrowth))
+  const dataLength = starsDaily.length
   const animationProgress = interpolate(
     frame,
     [0, durationInFrames * 0.85],
@@ -54,15 +54,11 @@ const StarGrowthChart = () => {
   )
 
   const visibleDataCount = Math.floor(animationProgress * dataLength)
-  const visibleData = tsgoStarsDaily.slice(0, visibleDataCount + 1)
+  const visibleData = starsDaily.slice(0, visibleDataCount + 1)
 
   const xScale = CHART_WIDTH / (dataLength - 1)
   const yScale = CHART_HEIGHT / maxStars
   const yScaleIncrement = CHART_HEIGHT / maxDailyGrowth
-
-  const highestPeak = [...tsgoStarsDaily].sort(
-    (a, b) => b.dailyGrowth - a.dailyGrowth,
-  )[0]
 
   const getRandomOffset = (index: number, range: number = 3) => {
     const randomX = ((Math.sin(index * 12.9898) + 1) / 2 - 0.5) * range
@@ -198,8 +194,8 @@ const StarGrowthChart = () => {
             letterSpacing: "0.05em",
           }}
         >
-          GitHub Star ⭐ Growth ({toDateStr(tsgoStarsDaily[0].date)} 📈{" "}
-          {toDateStr(tsgoStarsDaily.at(-1)?.date || "")})
+          GitHub Star ⭐ Growth ({toDateStr(starsDaily[0].date)} 📈{" "}
+          {toDateStr(starsDaily.at(-1)?.date || "")})
         </p>
       </div>
 
@@ -267,13 +263,11 @@ const StarGrowthChart = () => {
         })}
 
         {[2024, 2025, 2026].map((year) => {
-          const yearIndex = tsgoStarsDaily.findIndex(
+          const yearIndex = starsDaily.findIndex(
             (d) => d.year === year && d.month === 1,
           )
           if (yearIndex === -1) {
-            const yearStartIndex = tsgoStarsDaily.findIndex(
-              (d) => d.year === year,
-            )
+            const yearStartIndex = starsDaily.findIndex((d) => d.year === year)
             if (yearStartIndex === -1) return null
             const x = CHART_MARGIN.left + yearStartIndex * xScale
             const randomX = (Math.random() - 0.5) * 2
@@ -345,7 +339,7 @@ const StarGrowthChart = () => {
         })}
 
         {/* 日期标记 - 天维度 */}
-        {tsgoStarsDaily
+        {starsDaily
           .map((d, i) => ({
             date: d.date,
             index: i,
@@ -429,7 +423,7 @@ const StarGrowthChart = () => {
         )}
 
         {(() => {
-          const index = tsgoStarsDaily.findIndex(
+          const index = starsDaily.findIndex(
             (d) =>
               d.year === highestPeak.year &&
               d.month === highestPeak.month &&
@@ -567,7 +561,7 @@ const StarGrowthChart = () => {
           })()}
 
         {milestones.map((milestone, i) => {
-          const index = tsgoStarsDaily.findIndex(
+          const index = starsDaily.findIndex(
             (d) =>
               d.year === milestone.year &&
               d.month === milestone.month &&
@@ -580,7 +574,7 @@ const StarGrowthChart = () => {
           const y =
             HEIGHT -
             CHART_MARGIN.bottom -
-            tsgoStarsDaily[index].stars * yScale +
+            starsDaily[index].stars * yScale +
             randomY
 
           const milestoneAppearFrame =
@@ -760,8 +754,8 @@ function getFontSizeByStars(
   stars: number,
   { minFont = 20, maxFont = 80 }: { minFont: number; maxFont: number },
 ) {
-  const minStars = tsgoStarsDaily[0].stars
-  const maxStars = tsgoStarsDaily[tsgoStarsDaily.length - 1].stars
+  const minStars = starsDaily[0].stars
+  const maxStars = starsDaily[starsDaily.length - 1].stars
 
   if (stars <= minStars) return minFont
   if (stars >= maxStars) return maxFont

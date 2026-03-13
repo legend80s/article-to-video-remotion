@@ -14,12 +14,16 @@ const parseDate = (dateStr: string) => {
   return { year: Number(year), month: Number(monthStr), day: Number(day) }
 }
 
-export const tsgoStarsDaily: DailyStarData[] = (
+export const starsDaily: DailyStarData[] = (
   rawData as [string, number, number][]
 ).map(([dateStr, dailyGrowth, stars]) => {
   const { year, month, day } = parseDate(dateStr)
   return { date: dateStr, year, month, day, dailyGrowth, stars }
 })
+
+export const highestPeak: DailyStarData = [...starsDaily].sort(
+  (a, b) => b.dailyGrowth - a.dailyGrowth,
+)[0]
 
 interface IMilestone {
   year: number

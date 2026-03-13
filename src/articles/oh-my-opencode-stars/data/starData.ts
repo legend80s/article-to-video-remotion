@@ -21,6 +21,18 @@ export const ohMyOpencodeStarsDaily: DailyStarData[] = rawData.map(
   },
 )
 
+export const highestPeak: DailyStarData = [...ohMyOpencodeStarsDaily].sort(
+  (a, b) => b.dailyGrowth - a.dailyGrowth,
+)[0]
+
+export const firstPeakOver800: DailyStarData = [...ohMyOpencodeStarsDaily]
+  .filter((d) => d.dailyGrowth > 800)
+  .sort((a, b) => {
+    const dateA = new Date(a.year, a.month - 1, a.day).getTime()
+    const dateB = new Date(b.year, b.month - 1, b.day).getTime()
+    return dateA - dateB
+  })[0]
+
 interface IMilestone {
   year: number
   month: number
