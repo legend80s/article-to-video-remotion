@@ -666,12 +666,16 @@ const StarGrowthChart = () => {
                 >
                   <Img
                     className="rounded-full"
+                    // src="https://ohmyopencodeslim.com/apple-touch-icon.png"
+                    // src="https://ohmyopencodeslim.com/_ipx/f_webp%26q_85%26s_800x480/images/orchestrator.webp"
                     // src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/798fd117f2ea46da97406aed27b14e6b.jpeg~tplv-a9rns2rl98-downsize_watermark_1_5_b.png?lk3s=8e244e95&rcl=2026031319120611503AE91A476C3AD237&rrcfp=ddbb2dc7&x-expires=2088760343&x-signature=t0EpD1SfZ%2F7xWANdkTbRgvXR%2Bgw%3D"
-                    src={staticFile("imgs/sisyphus-doubao.png")}
+                    // src={staticFile("imgs/sisyphus-doubao.png")}
+                    src={staticFile("imgs/ohmyopencodeslim.png")}
                     // src="https://media.istockphoto.com/id/1167743222/photo/man-pushing-huge-concrete-ball-up-hill.jpg?b=1&s=612x612&w=0&k=20&c=n2pTERVyYgScoblV4ghNYokj4Hv6i0tNuQHcXtVssgo="
                     style={{
                       width: "100%",
                       height: "100%",
+                      objectFit: "cover",
                       // filter: "drop-shadow(0px 1px 0px rgba(0,0,0,0.4))",
                       border: "2px solid rgb(255 215 0)",
                     }}
